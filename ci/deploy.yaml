@@ -50,6 +50,35 @@
       become: "{{ sudo | default(true) }}"
       become_user: "{{ owner | default(omit) }}"
       block:
+        - name: Build translation catalogs on the Ansible controller
+          delegate_to: localhost
+          become: false
+          run_once: true
+          block:
+            - name: Install catalog build dependencies
+              ansible.builtin.pip:
+                requirements: "{{ playbook_dir }}/../i18n/requirements.txt"
+                virtualenv: "{{ playbook_dir }}/../.venv-i18n"
+                virtualenv_command: python3 -m venv
+            - name: Compile the checked-in translations
+              ansible.builtin.command:
+                argv:
+                  - "{{ playbook_dir }}/../.venv-i18n/bin/python"
+                  - "{{ playbook_dir }}/../i18n/catalog.py"
+                  - compile
+              changed_when: false
+        - name: Create locale directories for pywb
+          ansible.builtin.file:
+            path: "{{ pywb_dir }}/ui/translations/{{ item }}/LC_MESSAGES"
+            state: directory
+            mode: "0755"
+          loop: [cs, en]
+        - name: Install compiled translation catalogs
+          ansible.builtin.copy:
+            src: "{{ playbook_dir }}/../i18n/translations/{{ item }}/LC_MESSAGES/messages.mo"
+            dest: "{{ pywb_dir }}/ui/translations/{{ item }}/LC_MESSAGES/messages.mo"
+            mode: "0644"
+          loop: [cs, en]
         - name: "Deploy Docker Compose"
           template:
             src: "{{ item.src }}"
