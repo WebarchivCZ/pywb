@@ -1,5 +1,7 @@
 """Update editable catalogs from templates or compile them for pywb."""
 import argparse
+from datetime import datetime
+from email.parser import BytesParser
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -12,6 +14,7 @@ from babel.messages.pofile import read_po, write_po
 ROOT = Path(__file__).resolve().parents[1]
 CUSTOM = ROOT / "ci/files/templates"
 TRANSLATIONS = ROOT / "i18n/translations"
+TEAM = "Oddělení Webarchivu <webarchiv@nkp.cz>"
 
 
 def add_template(catalog, path, stream):
@@ -23,6 +26,8 @@ def add_template(catalog, path, stream):
 def update(wheel, po):
     template = Catalog()
     with ZipFile(wheel) as archive:
+        metadata = next(name for name in archive.namelist() if name.endswith(".dist-info/METADATA"))
+        version = BytesParser().parsebytes(archive.read(metadata), headersonly=True)["Version"]
         for name in sorted(archive.namelist()):
             if name.startswith("pywb/templates/") and name.endswith(".html"):
                 if not (CUSTOM / name.removeprefix("pywb/templates/")).exists():
@@ -35,7 +40,13 @@ def update(wheel, po):
         with po.open("rb") as stream:
             catalog = read_po(stream, locale="cs")
     else:
-        catalog = Catalog(locale="cs", project="Webarchiv", fuzzy=False)
+        catalog = Catalog(
+            locale="cs", project="pywb", fuzzy=False,
+            header_comment="# Czech translations for pywb.\n# Maintained by Oddělení Webarchivu, Národní knihovna ČR.",
+            msgid_bugs_address="webarchiv@nkp.cz", language_team=TEAM,
+            last_translator=TEAM, revision_date=datetime.now().astimezone(),
+        )
+    catalog.version = version
     catalog.update(template, no_fuzzy_matching=True, update_creation_date=False)
     po.parent.mkdir(parents=True, exist_ok=True)
     with po.open("wb") as stream:
