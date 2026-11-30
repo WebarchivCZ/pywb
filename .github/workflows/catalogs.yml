@@ -1,0 +1,20 @@
+name: Translation catalogs
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r i18n/requirements.txt
+      - run: python -m pip download --no-deps --only-binary=:all: --dest "$RUNNER_TEMP" pywb==2.8.3
+      - run: python i18n/catalog.py update "$RUNNER_TEMP"/pywb-2.8.3-*.whl
+      - run: git diff --exit-code -- i18n/translations
+      - run: python i18n/catalog.py compile
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pywb-translations
+          path: i18n/translations/
+          if-no-files-found: error

@@ -1,0 +1,878 @@
+# Czech translations for Webarchiv.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the Webarchiv project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Webarchiv VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-11-30 11:26+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: cs\n"
+"Language-Team: cs <LL@li.org>\n"
+"Plural-Forms: nplurals=3; plural=((n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.17.0\n"
+
+#: ci/files/templates/error.html:27
+#, python-format
+msgid "404 - Collection not found: <b>%(err_msg)s</b>"
+msgstr "404 – Kolekce nenalezena: <b>%(err_msg)s</b>"
+
+#: ci/files/templates/error.html:32
+#, python-format
+msgid "404 - File not found: <b>%(err_msg)s</b>"
+msgstr "404 – Soubor nenalezen: <b>%(err_msg)s</b>"
+
+#: ci/files/templates/footer.html:5
+msgid ""
+"<a href=\"https://www.webarchiv.cz\">Webarchiv</a> is part of<br> <a "
+"href=\"https://nkp.cz\">the National Library of the Czech Republic</a>"
+msgstr ""
+"<a href=\"https://www.webarchiv.cz\">Webarchiv</a> je součástí<br> <a "
+"href=\"https://nkp.cz\">Národní knihovny ČR</a>"
+
+#: pywb/templates/instructions.html:17
+msgid "<code>protocol</code>://<code>host</code>:<code>port</code>/<code>path</code>?<code>query</code>"
+msgstr "<code>protokol</code>://<code>hostitel</code>:<code>port</code>/<code>cesta</code>?<code>dotaz</code>"
+
+#: pywb/templates/instructions.html:16
+msgid "A URL consists of several parts:"
+msgstr "URL adresa se skládá z několika částí:"
+
+#: pywb/templates/instructions.html:24
+msgid ""
+"A leading <kbd>www.</kbd> in the <code>host</code> will also be ignored "
+"for the same reason."
+msgstr ""
+"Ze stejného důvodu se ignoruje také počáteční <kbd>www.</kbd> v názvu "
+"<code>hostitele</code>."
+
+#: ci/files/templates/header.html:8
+msgid "A memorial to the Czech internet,"
+msgstr "památník českého internetu,"
+
+#: ci/files/templates/search.html:147
+msgid "Add filter"
+msgstr "Přidat filtr"
+
+#: pywb/templates/vue_loc.html:45
+msgid "All-time"
+msgstr "Celé období"
+
+#: pywb/templates/instructions.html:68
+msgid "Any other asterisks will be considered literal parts of the search string."
+msgstr "Ostatní hvězdičky se považují za doslovnou součást hledaného řetězce."
+
+#: pywb/templates/vue_loc.html:22
+msgid "Apr"
+msgstr "dub"
+
+#: ci/files/templates/query.html:50 pywb/templates/vue_loc.html:10
+msgid "April"
+msgstr "duben"
+
+#: pywb/templates/vue_loc.html:66
+msgid "Archived Page: "
+msgstr "Archivovaná stránka: "
+
+#: ci/files/templates/error.html:22
+msgid ""
+"Archived versions of this page are available only at the Reference Centre"
+" of the National Library of the Czech Republic."
+msgstr ""
+"Archivované verze této stránky jsou dostupné pouze z Referenčního centra "
+"NK ČR."
+
+#: pywb/templates/vue_loc.html:26
+msgid "Aug"
+msgstr "srp"
+
+#: ci/files/templates/query.html:54 pywb/templates/vue_loc.html:14
+msgid "August"
+msgstr "srpen"
+
+#: pywb/templates/banner.html:9
+msgid "Calendar icon"
+msgstr "Ikona kalendáře"
+
+#: ci/files/templates/search.html:156
+msgid "Clear filters"
+msgstr "Odebrat filtry"
+
+#: pywb/templates/instructions.html:6
+msgid "Close"
+msgstr "Zavřít"
+
+#: ci/files/templates/search.html:166
+msgid "Collection Metadata"
+msgstr "Metadata kolekce"
+
+#: ci/files/templates/query.html:82 ci/files/templates/search.html:11
+#: ci/files/templates/search.html:132
+msgid "Contains"
+msgstr "Obsahuje"
+
+#: ci/files/templates/error.html:21
+msgid "Copyright law prevents us from making this page available online."
+msgstr "Z důvodu autorského zákona nemůžeme tuto stránku zpřístupnit online."
+
+#: pywb/templates/vue_loc.html:61
+msgid "Current Capture"
+msgstr "Aktuální kopie"
+
+#: ci/files/templates/query.html:67
+msgid "Date Time: "
+msgstr "Datum a čas: "
+
+#: pywb/templates/instructions.html:155
+msgid "Date/Time Range"
+msgstr "Časový rozsah"
+
+#: pywb/templates/vue_loc.html:30
+msgid "Dec"
+msgstr "pro"
+
+#: ci/files/templates/query.html:58 pywb/templates/vue_loc.html:18
+msgid "December"
+msgstr "prosinec"
+
+#: ci/files/templates/search.html:79 pywb/templates/instructions.html:61
+#: pywb/templates/instructions.html:74 pywb/templates/instructions.html:100
+#: pywb/templates/instructions.html:145
+msgid "Default"
+msgstr "Výchozí"
+
+#: ci/files/templates/query.html:87 ci/files/templates/search.html:16
+#: ci/files/templates/search.html:137
+msgid "Does Not Begin With"
+msgstr "Nezačíná na"
+
+#: ci/files/templates/query.html:85 ci/files/templates/search.html:14
+#: ci/files/templates/search.html:135
+msgid "Does Not Contain"
+msgstr "Neobsahuje"
+
+#: ci/files/templates/search.html:82 pywb/templates/instructions.html:128
+#: pywb/templates/instructions.html:138
+msgid "Domain"
+msgstr "Doména"
+
+#: ci/files/templates/search.html:103
+msgid "End date"
+msgstr "Konečné datum"
+
+#: ci/files/templates/search.html:34
+msgid "Enter a URL to search Webarchiv"
+msgstr "Zadejte URL adresu, kterou chcete vyhledat ve Webarchivu"
+
+#: ci/files/templates/search.html:45 ci/files/templates/search.html:46
+msgid "Enter a URL to search for"
+msgstr "Zadejte URL adresu, kterou chcete vyhledat"
+
+#: ci/files/templates/search.html:143
+msgid "Enter a filter expression"
+msgstr "Zadejte výraz pro filtrování"
+
+#: ci/files/templates/error.html:39
+msgid "Error Details:"
+msgstr "Podrobnosti o chybě:"
+
+#: pywb/templates/instructions.html:31
+msgid ""
+"Every part added to the left of the top level domain <code>sub-"
+"domain</code>."
+msgstr ""
+"Každá část přidaná vlevo od domény nejvyššího řádu tvoří "
+"<code>subdoménu</code>."
+
+#: pywb/templates/instructions.html:72 pywb/templates/instructions.html:116
+#: pywb/templates/instructions.html:165 pywb/templates/instructions.html:188
+msgid "Example:"
+msgstr "Příklad:"
+
+#: pywb/templates/instructions.html:91 pywb/templates/instructions.html:136
+msgid "Examples:"
+msgstr "Příklady:"
+
+#: ci/files/templates/search.html:141
+msgid "Expression:"
+msgstr "Výraz:"
+
+#: pywb/templates/vue_loc.html:20
+msgid "Feb"
+msgstr "úno"
+
+#: ci/files/templates/query.html:48 pywb/templates/vue_loc.html:8
+msgid "February"
+msgstr "únor"
+
+#: pywb/templates/instructions.html:76 pywb/templates/instructions.html:95
+#: pywb/templates/instructions.html:102 pywb/templates/instructions.html:120
+#: pywb/templates/instructions.html:140 pywb/templates/instructions.html:147
+#: pywb/templates/instructions.html:169 pywb/templates/instructions.html:192
+msgid "Fill"
+msgstr "Vyplnit"
+
+#: ci/files/templates/search.html:122
+msgid "Filter by:"
+msgstr "Filtrovat podle:"
+
+#: ci/files/templates/search.html:116 pywb/templates/instructions.html:177
+#: pywb/templates/instructions.html:190
+msgid "Filtering"
+msgstr "Filtrování"
+
+#: ci/files/templates/query.html:89
+msgid "Filtering by"
+msgstr "Filtrování podle"
+
+#: pywb/templates/instructions.html:182
+msgid "Finally one may add extra filters for Mime Type, Status and URL."
+msgstr "Nakonec můžete přidat filtry pro typ MIME, stavový kód HTTP a URL."
+
+#: pywb/templates/instructions.html:49
+msgid "For all other cases the results will be displayed in a list."
+msgstr "Ve všech ostatních případech se výsledky zobrazí jako seznam."
+
+#: pywb/templates/instructions.html:183
+msgid ""
+"For each filter one needs to specify one of the three attributes, one of "
+"a set of relations and a string."
+msgstr ""
+"U každého filtru vyberte jeden ze tří atributů, zvolte operátor a zadejte"
+" řetězec."
+
+#: ci/files/templates/error.html:23
+msgid "For more information about access, see our frequently asked questions."
+msgstr "Více informací o zpřístupnění najdete v často kladených dotazech."
+
+#: pywb/templates/instructions.html:48
+msgid ""
+"For the <em>Default</em> search mode, the results are shown in a calendar"
+" view unless a filter is also added."
+msgstr ""
+"Ve <em>výchozím</em> režimu se výsledky zobrazí v kalendáři, pokud "
+"nepřidáte filtr."
+
+#: pywb/templates/vue_loc.html:35
+msgid "Fri"
+msgstr "pá"
+
+#: pywb/templates/vue_loc.html:42
+msgid "Friday"
+msgstr "pátek"
+
+#: ci/files/templates/query.html:75 pywb/templates/instructions.html:167
+msgid "From"
+msgstr "Od"
+
+#: ci/files/templates/search.html:93 ci/files/templates/search.html:96
+msgid "From:"
+msgstr "Od:"
+
+#: ci/files/templates/search.html:125 pywb/templates/instructions.html:190
+msgid "HTTP Status"
+msgstr "Stavový kód HTTP"
+
+#: ci/files/templates/query.html:69
+msgid "HTTP Status: "
+msgstr "Stavový kód HTTP: "
+
+#: ci/files/templates/search.html:39
+msgid "Help"
+msgstr "Nápověda"
+
+#: pywb/templates/instructions.html:69
+msgid ""
+"Hence, adding both a leading and a trailing wildcard asterisk is not "
+"possible."
+msgstr "Zástupnou hvězdičku proto nelze použít současně na začátku i na konci."
+
+#: pywb/templates/vue_loc.html:49
+msgid "Hide calendar"
+msgstr "Skrýt kalendář"
+
+#: pywb/templates/vue_loc.html:47
+msgid "Hide timeline"
+msgstr "Skrýt časovou osu"
+
+#: ci/files/templates/search.html:81 pywb/templates/instructions.html:110
+#: pywb/templates/instructions.html:118
+msgid "Host"
+msgstr "Hostitel"
+
+#: pywb/templates/instructions.html:32
+msgid "I.e. <code>x.y.z</code> is a <code>sub-domain</code> of <code>y.z</code>"
+msgstr ""
+"Například <code>x.y.z</code> je <code>subdoménou</code> domény "
+"<code>y.z</code>,"
+
+#: pywb/templates/instructions.html:184
+msgid ""
+"If more than one filter is added, they will all be applied to the list of"
+" results."
+msgstr "Pokud přidáte více filtrů, použijí se na výsledky všechny."
+
+#: pywb/templates/instructions.html:65
+msgid ""
+"If one leading or trailing wildcard asterisk (<kbd>*</kbd>) is added, see"
+" <em>Prefix</em> and <em>Domain</em> below."
+msgstr ""
+"Použití zástupné hvězdičky (<kbd>*</kbd>) na začátku nebo na konci "
+"popisují níže režimy <em>Předpona</em> a <em>Doména</em>."
+
+#: pywb/templates/instructions.html:64
+msgid ""
+"In the default mode the exact URL (minus the ignored prefixes mentioned "
+"above) is searched for."
+msgstr "Ve výchozím režimu se hledá přesná URL adresa bez výše uvedených předpon."
+
+#: ci/files/templates/query.html:86 ci/files/templates/search.html:15
+#: ci/files/templates/search.html:136 pywb/templates/instructions.html:190
+msgid "Is Not"
+msgstr "Neshoduje se"
+
+#: pywb/templates/instructions.html:132
+msgid ""
+"It returns the same results as <em>Default</em> with a leading wildcard "
+"asterisk and a period (i.e. <kbd>*.</kbd>)."
+msgstr ""
+"Výsledky jsou stejné jako ve <em>výchozím</em> režimu s hvězdičkou a "
+"tečkou na začátku (<kbd>*.</kbd>)."
+
+#: pywb/templates/instructions.html:88
+msgid ""
+"It returns the same results as <em>Default</em> with a trailing wildcard "
+"asterisk."
+msgstr ""
+"Výsledky jsou stejné jako ve <em>výchozím</em> režimu s hvězdičkou na "
+"konci."
+
+#: pywb/templates/vue_loc.html:19
+msgid "Jan"
+msgstr "led"
+
+#: ci/files/templates/query.html:47 pywb/templates/vue_loc.html:7
+msgid "January"
+msgstr "leden"
+
+#: pywb/templates/vue_loc.html:25
+msgid "Jul"
+msgstr "čvc"
+
+#: ci/files/templates/query.html:53 pywb/templates/vue_loc.html:13
+msgid "July"
+msgstr "červenec"
+
+#: pywb/templates/vue_loc.html:24
+msgid "Jun"
+msgstr "čvn"
+
+#: ci/files/templates/query.html:52 pywb/templates/vue_loc.html:12
+msgid "June"
+msgstr "červen"
+
+#: pywb/templates/banner.html:11
+msgid "Language:"
+msgstr "Jazyk:"
+
+#: ci/files/templates/header.html:8
+msgid "Learn more"
+msgstr "více"
+
+#: ci/files/templates/search.html:87
+msgid "Limit results to captures within the selected date range"
+msgstr "Omezí výsledky na kopie sklizené ve vybraném časovém rozsahu"
+
+#: pywb/templates/banner.html:7
+msgid "Live on"
+msgstr "Živě na"
+
+#: pywb/templates/banner.html:12 pywb/templates/vue_loc.html:60
+msgid "Loading..."
+msgstr "Načítání…"
+
+#: pywb/templates/banner.html:13
+msgid "Logo"
+msgstr "Logo"
+
+#: ci/files/templates/search.html:124
+msgid "MIME type"
+msgstr "Typ MIME"
+
+#: ci/files/templates/index.html:6
+msgid "Main collections:"
+msgstr "Hlavní kolekce:"
+
+#: pywb/templates/vue_loc.html:21
+msgid "Mar"
+msgstr "bře"
+
+#: ci/files/templates/query.html:49 pywb/templates/vue_loc.html:9
+msgid "March"
+msgstr "březen"
+
+#: pywb/templates/instructions.html:56 pywb/templates/instructions.html:74
+#: pywb/templates/instructions.html:93 pywb/templates/instructions.html:100
+#: pywb/templates/instructions.html:118 pywb/templates/instructions.html:138
+#: pywb/templates/instructions.html:145 pywb/templates/instructions.html:167
+#: pywb/templates/instructions.html:190
+msgid "Match Type"
+msgstr "Druh vyhledávání"
+
+#: ci/files/templates/search.html:75
+msgid "Match type"
+msgstr "Druh vyhledávání"
+
+#: ci/files/templates/search.html:76
+msgid "Match type:"
+msgstr "Druh vyhledávání:"
+
+#: ci/files/templates/query.html:83 ci/files/templates/search.html:12
+#: ci/files/templates/search.html:133
+msgid "Matches Exactly"
+msgstr "Přesně se shoduje"
+
+#: ci/files/templates/query.html:84 ci/files/templates/search.html:13
+#: ci/files/templates/search.html:134
+msgid "Matches Regex"
+msgstr "Odpovídá regulárnímu výrazu"
+
+#: ci/files/templates/query.html:51 pywb/templates/vue_loc.html:11
+#: pywb/templates/vue_loc.html:23
+msgid "May"
+msgstr "květen"
+
+#: ci/files/templates/query.html:68
+msgid "Mime Type: "
+msgstr "Typ MIME: "
+
+#: pywb/templates/vue_loc.html:31
+msgid "Mon"
+msgstr "po"
+
+#: pywb/templates/vue_loc.html:38
+msgid "Monday"
+msgstr "pondělí"
+
+#: ci/files/templates/header.html:14
+msgid "National Library of the Czech Republic"
+msgstr "Národní knihovna ČR"
+
+#: pywb/templates/vue_loc.html:51
+msgid "Next capture"
+msgstr "Následující kopie"
+
+#: ci/files/templates/search.html:18 ci/files/templates/search.html:153
+msgid "No filter specified"
+msgstr "Žádný filtr nezadán"
+
+#: pywb/templates/vue_loc.html:29
+msgid "Nov"
+msgstr "lis"
+
+#: ci/files/templates/query.html:57 pywb/templates/vue_loc.html:17
+msgid "November"
+msgstr "listopad"
+
+#: pywb/templates/vue_loc.html:28
+msgid "Oct"
+msgstr "říj"
+
+#: ci/files/templates/query.html:56 pywb/templates/vue_loc.html:16
+msgid "October"
+msgstr "říjen"
+
+#: pywb/templates/instructions.html:160
+msgid ""
+"One may specify a start and/or an end timestamp to further restrict the "
+"search - both are inclusive."
+msgstr ""
+"Vyhledávání můžete omezit počátečním nebo koncovým časem, případně oběma."
+" Obě hranice se započítávají."
+
+#: ci/files/templates/search.html:56
+msgid "Open results in a new window"
+msgstr "Otevřít výsledky v novém okně"
+
+#: ci/files/templates/search.html:130
+msgid "Operator:"
+msgstr "Operátor:"
+
+#: ci/files/templates/index.html:20
+msgid "Other collections:"
+msgstr "Ostatní kolekce:"
+
+#: ci/files/templates/search.html:48
+msgid "Please enter a URL"
+msgstr "Zadejte prosím URL adresu"
+
+#: ci/files/templates/search.html:80 pywb/templates/instructions.html:84
+#: pywb/templates/instructions.html:93 pywb/templates/instructions.html:167
+#: pywb/templates/instructions.html:190
+msgid "Prefix"
+msgstr "Předpona"
+
+#: pywb/templates/vue_loc.html:50
+msgid "Previous capture"
+msgstr "Předchozí kopie"
+
+#: pywb/templates/vue_loc.html:52
+msgid "Print"
+msgstr "Tisk"
+
+#: ci/files/templates/error.html:2
+msgid "Pywb Error"
+msgstr "Chyba pywb"
+
+#: pywb/templates/instructions.html:186
+msgid "Remember to actually add the filter before submitting the search."
+msgstr "Před odesláním dotazu nezapomeňte filtr přidat."
+
+#: ci/files/templates/search.html:68 ci/files/templates/search.html:69
+msgid "Reset"
+msgstr "Obnovit výchozí nastavení"
+
+#: pywb/templates/instructions.html:43
+msgid "Results Display"
+msgstr "Zobrazení výsledků"
+
+#: pywb/templates/vue_loc.html:36
+msgid "Sat"
+msgstr "so"
+
+#: pywb/templates/vue_loc.html:43
+msgid "Saturday"
+msgstr "sobota"
+
+#: ci/files/templates/search.html:31 ci/files/templates/search.html:60
+#: ci/files/templates/search.html:61 pywb/templates/instructions.html:77
+#: pywb/templates/instructions.html:96 pywb/templates/instructions.html:103
+#: pywb/templates/instructions.html:121 pywb/templates/instructions.html:141
+#: pywb/templates/instructions.html:148 pywb/templates/instructions.html:170
+#: pywb/templates/instructions.html:193
+msgid "Search"
+msgstr "Hledat"
+
+#: pywb/templates/instructions.html:55
+msgid "Search Options"
+msgstr "Nastavení vyhledávání"
+
+#: ci/files/templates/query.html:4 ci/files/templates/query.html:37
+msgid "Search Results"
+msgstr "Výsledky vyhledávání"
+
+#: ci/files/templates/search.html:36
+#, python-format
+msgid "Search collection: %(coll_title)s"
+msgstr "Vyhledat v kolekci: %(coll_title)s"
+
+#: pywb/templates/instructions.html:5
+msgid "Search instructions"
+msgstr "Návod k vyhledávání"
+
+#: ci/files/templates/search.html:65 ci/files/templates/search.html:66
+msgid "Search options"
+msgstr "Nastavení vyhledávání"
+
+#: pywb/templates/instructions.html:37
+msgid "See <em>Match Type</em> below for interpretations of the search string."
+msgstr "Význam hledaného řetězce vysvětluje oddíl <em>Druh vyhledávání</em>."
+
+#: pywb/templates/vue_loc.html:53
+msgid "Select language"
+msgstr "Vybrat jazyk"
+
+#: pywb/templates/vue_loc.html:27
+msgid "Sep"
+msgstr "zář"
+
+#: ci/files/templates/query.html:55 pywb/templates/vue_loc.html:15
+msgid "September"
+msgstr "září"
+
+#: pywb/templates/vue_loc.html:48
+msgid "Show calendar"
+msgstr "Zobrazit kalendář"
+
+#: ci/files/templates/search.html:88
+msgid "Show only captures"
+msgstr "Zobrazit pouze kopie"
+
+#: pywb/templates/vue_loc.html:46
+msgid "Show timeline"
+msgstr "Zobrazit časovou osu"
+
+#: ci/files/templates/error.html:14
+msgid "Something went wrong with pywb"
+msgstr "V aplikaci pywb došlo k chybě"
+
+#: ci/files/templates/search.html:93
+msgid "Start date"
+msgstr "Počáteční datum"
+
+#: pywb/templates/vue_loc.html:37
+msgid "Sun"
+msgstr "ne"
+
+#: pywb/templates/vue_loc.html:44
+msgid "Sunday"
+msgstr "neděle"
+
+#: pywb/templates/instructions.html:28
+msgid ""
+"The <code>host</code> contains one or more parts separated by periods "
+"(<kbd>.</kbd>)."
+msgstr ""
+"Název <code>hostitele</code> obsahuje jednu nebo více částí oddělených "
+"tečkami (<kbd>.</kbd>)."
+
+#: pywb/templates/instructions.html:21
+msgid ""
+"The <code>protocol://</code> prefix is ignored when searching as it's not"
+" part of the searchable data."
+msgstr ""
+"Předpona <code>protokol://</code> se při vyhledávání ignoruje, protože "
+"není součástí prohledávaných dat."
+
+#: pywb/templates/instructions.html:162
+msgid "The layout of these input fields are subject to which browser is used."
+msgstr "Vzhled těchto polí závisí na použitém prohlížeči."
+
+#: pywb/templates/instructions.html:133
+msgid ""
+"The leading wildcard matches zero or more <code>sub-domains</code> as "
+"well as zero or one <code>hostname</code>."
+msgstr ""
+"Hvězdička na začátku zastupuje libovolný počet <code>subdomén</code> a "
+"nejvýše jeden <code>název hostitele</code>."
+
+#: pywb/templates/instructions.html:30
+msgid "The part after the last period is the <code>top level domain</code>."
+msgstr "Část za poslední tečkou je <code>doména nejvyššího řádu</code>."
+
+#: pywb/templates/instructions.html:29
+msgid "The part before the first period is called the <code>hostname</code>."
+msgstr "Část před první tečkou se nazývá <code>název hostitele</code>."
+
+#: pywb/templates/instructions.html:161
+msgid "The timestamps consist of a date and an optional time of day."
+msgstr "Časový údaj se skládá z data a volitelně také z času."
+
+#: ci/files/templates/not_found.html:12
+#, python-format
+msgid "The url <b>%(url)s</b> could not be found in this collection."
+msgstr "URL adresu <b>%(url)s</b> se v této kolekci nepodařilo najít."
+
+#: pywb/templates/instructions.html:57
+msgid "There are four different search modes:"
+msgstr "K dispozici jsou čtyři režimy vyhledávání:"
+
+#: pywb/templates/instructions.html:131
+msgid ""
+"This is similar to the previous but doesn't require the whole "
+"<code>host</code>."
+msgstr ""
+"Tento režim je podobný předchozímu, ale nevyžaduje celý název "
+"<code>hostitele</code>."
+
+#: pywb/templates/instructions.html:113
+msgid ""
+"This will ignore any path and query parts of the URL and return all URL:s"
+" with the specified <code>host</code> part."
+msgstr ""
+"Tento režim ignoruje cestu a dotaz v URL a vrátí všechny adresy se "
+"zadaným názvem <code>hostitele</code>."
+
+#: pywb/templates/instructions.html:87
+msgid "This will return all URL:s that begin with the given string."
+msgstr "Tento režim vrátí všechny URL adresy začínající zadaným řetězcem."
+
+#: pywb/templates/vue_loc.html:34
+msgid "Thu"
+msgstr "čt"
+
+#: pywb/templates/vue_loc.html:41
+msgid "Thursday"
+msgstr "čtvrtek"
+
+#: ci/files/templates/search.html:103 ci/files/templates/search.html:106
+msgid "To:"
+msgstr "Do:"
+
+#: ci/files/templates/not_found.html:17
+msgid "Try Different Collection"
+msgstr "Zkusit jinou kolekci"
+
+#: pywb/templates/vue_loc.html:32
+msgid "Tue"
+msgstr "út"
+
+#: pywb/templates/vue_loc.html:39
+msgid "Tuesday"
+msgstr "úterý"
+
+#: ci/files/templates/search.html:44 ci/files/templates/search.html:126
+#: pywb/templates/instructions.html:11 pywb/templates/instructions.html:74
+#: pywb/templates/instructions.html:93 pywb/templates/instructions.html:100
+#: pywb/templates/instructions.html:118 pywb/templates/instructions.html:138
+#: pywb/templates/instructions.html:145 pywb/templates/instructions.html:167
+#: pywb/templates/instructions.html:190
+msgid "URL"
+msgstr "URL"
+
+#: ci/files/templates/not_found.html:3 ci/files/templates/not_found.html:9
+msgid "URL Not Found"
+msgstr "URL adresa nenalezena"
+
+#: ci/files/templates/query.html:66 pywb/templates/banner.html:10
+msgid "View All Captures"
+msgstr "Zobrazit všechny kopie"
+
+#: ci/files/templates/error.html:29
+msgid "View available collections"
+msgstr "Přejít na seznam dostupných kolekcí"
+
+#: pywb/templates/vue_loc.html:54
+#, python-brace-format
+msgid "View capture on {date}"
+msgstr "Zobrazit kopii ze dne {date}"
+
+#: ci/files/templates/search.html:198
+msgid ""
+"We are still setting up the viewer. Some data may be temporarily "
+"unavailable."
+msgstr ""
+"Na zprovoznění prohlížeče stále pracujeme. Některá data proto mohou být "
+"dočasně nedostupná."
+
+#: ci/files/templates/error.html:12
+msgid "We cannot display this page"
+msgstr "Tuto stránku nemůžeme zobrazit"
+
+#: pywb/templates/vue_loc.html:33
+msgid "Wed"
+msgstr "st"
+
+#: pywb/templates/vue_loc.html:40
+msgid "Wednesday"
+msgstr "středa"
+
+#: ci/files/templates/search.html:197
+msgid "Welcome to the new Pywayback viewer"
+msgstr "Vítejte v nové zobrazovací aplikaci Pywayback"
+
+#: ci/files/templates/query.html:65
+msgid "by"
+msgstr "podle"
+
+#: pywb/templates/vue_loc.html:62
+msgid "capture"
+msgstr "kopie"
+
+#: ci/files/templates/query.html:60
+msgid "capture of"
+msgstr "kopie stránky"
+
+#: pywb/templates/vue_loc.html:63
+msgid "captures"
+msgstr "kopie"
+
+#: ci/files/templates/query.html:61
+msgid "captures of"
+msgstr "kopie stránky"
+
+#: pywb/templates/vue_loc.html:59
+msgid "current"
+msgstr "aktuální"
+
+#: ci/files/templates/query.html:73
+msgid "domain"
+msgstr "doména"
+
+#: ci/files/templates/query.html:78
+msgid "earliest"
+msgstr "nejstarší"
+
+#: ci/files/templates/query.html:90
+msgid "for"
+msgstr "pro"
+
+#: ci/files/templates/query.html:64
+msgid "for matching"
+msgstr "pro shodu"
+
+#: pywb/templates/vue_loc.html:64
+#, python-brace-format
+msgid "from {hour1} to {hour2}"
+msgstr "od {hour1} do {hour2}"
+
+#: ci/files/templates/search.html:99 ci/files/templates/search.html:109
+msgid "hh:mm:ss"
+msgstr "hh:mm:ss"
+
+#: ci/files/templates/query.html:72
+msgid "host"
+msgstr "hostitel"
+
+#: pywb/templates/vue_loc.html:65
+msgid "no captures"
+msgstr "žádné kopie"
+
+#: ci/files/templates/query.html:71
+msgid "prefix"
+msgstr "předpona"
+
+#: ci/files/templates/query.html:77
+msgid "present"
+msgstr "současnost"
+
+#: ci/files/templates/query.html:62
+msgid "result"
+msgstr "výsledek"
+
+#: ci/files/templates/query.html:63
+msgid "results"
+msgstr "výsledky"
+
+#: ci/files/templates/query.html:76
+msgid "until"
+msgstr "do"
+
+#: pywb/templates/instructions.html:33
+msgid ""
+"which in turn is a <code>sub-domain</code> of the <code>top level "
+"domain</code> <code>z</code>"
+msgstr ""
+"která je sama <code>subdoménou</code> <code>domény nejvyššího řádu</code>"
+" <code>z</code>"
+
+#: ci/files/templates/search.html:98 ci/files/templates/search.html:108
+msgid "yyyy-mm-dd"
+msgstr "rrrr-mm-dd"
+
+#: pywb/templates/vue_loc.html:58
+#, python-brace-format
+msgid "{capture_text} in {month}"
+msgstr "{capture_text} ({month})"
+
+#: pywb/templates/vue_loc.html:57
+#, python-brace-format
+msgid "{capture_text} on {date}"
+msgstr "{capture_text} ({date})"
+
+#: pywb/templates/vue_loc.html:55
+#, python-brace-format
+msgid "{count} capture"
+msgstr "{count} kopie"
+
+#: pywb/templates/vue_loc.html:56
+#, python-brace-format
+msgid "{count} captures"
+msgstr "Počet kopií: {count}"
+
