@@ -9,27 +9,27 @@
 {% endif %}
     <div class="row justify-content-center">
     {% if err_status == 451 %}
-        <h2 class="wa-big wa-white">Tuto stránku nemůžeme zobrazit</h2>
+        <h2 class="wa-big wa-white">{{ _('We cannot display this page') }}</h2>
     {% else %}
-        <h2 class="display-4">Něco se nepovedlo - Pywb error</h2>
+        <h2 class="display-4">{{ _('Something went wrong with pywb') }}</h2>
     {% endif %}
     </div>
     <div class="row">
         <div class="col-12 text-center">
         {% if err_status == 451 %}
             <p class="wa-text wa-white">
-                Z důvodu autorského zákona nemůžeme tuto stránku zpřístupnit online.
-                Archivované verze této stránky jsou dostupné pouze z Referenčního centra NK ČR.
-                Pro více informací o zpřístupnění navštivte naše často kladené dotazy.
+                {{ _('Copyright law prevents us from making this page available online.') }}
+                {{ _('Archived versions of this page are available only at the Reference Centre of the National Library of the Czech Republic.') }}
+                {{ _('For more information about access, see our frequently asked questions.') }}
             </p>
 
         {% elif err_status == 404 and err_details == 'coll_not_found' %}
-            <p>404 - Kolekce nenalezena: <b>{{ err_msg }}</b></p>
+            <p>{% trans %}404 - Collection not found: <b>{{ err_msg }}</b>{% endtrans %}</p>
 
-            <p><a href="/{{ env.pywb_lang | default('') }}">Přejít na seznam dostupných kolekcí</a></p>
+            <p><a href="/{{ env.pywb_lang | default('') }}">{{ _('View available collections') }}</a></p>
 
         {% elif err_status == 404 and err_details == 'static_file_not_found' %}
-            <p>404 - Soubor nenalezen: <b>{{ err_msg }}</b></p>
+            <p>{% trans %}404 - File not found: <b>{{ err_msg }}</b>{% endtrans %}</p>
 
         {% else %}
 
