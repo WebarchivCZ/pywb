@@ -76,7 +76,7 @@ msgstr "dub"
 msgid "April"
 msgstr "duben"
 
-#: pywb/templates/vue_loc.html:66
+#: pywb/templates/vue_loc.html:68
 msgid "Archived Page: "
 msgstr "Archivovaná stránka: "
 
@@ -377,6 +377,10 @@ msgstr "čvn"
 msgid "June"
 msgstr "červen"
 
+#: pywb/templates/vue_loc.html:70
+msgid "Language"
+msgstr "Jazyk"
+
 #: pywb/templates/banner.html:11
 msgid "Language:"
 msgstr "Jazyk:"
@@ -397,7 +401,7 @@ msgstr "Živě na"
 msgid "Loading..."
 msgstr "Načítání…"
 
-#: pywb/templates/banner.html:13
+#: pywb/templates/banner.html:13 pywb/templates/vue_loc.html:73
 msgid "Logo"
 msgstr "Logo"
 
@@ -572,6 +576,10 @@ msgstr "Výsledky vyhledávání"
 msgid "Search collection: %(coll_title)s"
 msgstr "Vyhledat v kolekci: %(coll_title)s"
 
+#: pywb/templates/vue_loc.html:71
+msgid "Search for archival capture of URL"
+msgstr "Vyhledat archivovanou kopii URL adresy"
+
 #: pywb/templates/instructions.html:5
 msgid "Search instructions"
 msgstr "Návod k vyhledávání"
@@ -705,6 +713,10 @@ msgstr "čtvrtek"
 msgid "To:"
 msgstr "Do:"
 
+#: pywb/templates/vue_loc.html:72
+msgid "Toggle navigation"
+msgstr "Zobrazit nebo skrýt navigaci"
+
 #: ci/files/templates/not_found.html:17
 msgid "Try Different Collection"
 msgstr "Zkusit jinou kolekci"
@@ -738,7 +750,7 @@ msgstr "Zobrazit všechny kopie"
 msgid "View available collections"
 msgstr "Přejít na seznam dostupných kolekcí"
 
-#: pywb/templates/vue_loc.html:54
+#: pywb/templates/vue_loc.html:54 pywb/templates/vue_loc.html:65
 #, python-brace-format
 msgid "View capture on {date}"
 msgstr "Zobrazit kopii ze dne {date}"
@@ -766,6 +778,11 @@ msgstr "středa"
 #: ci/files/templates/search.html:197
 msgid "Welcome to the new Pywayback viewer"
 msgstr "Vítejte v nové zobrazovací aplikaci Pywayback"
+
+#: pywb/templates/vue_loc.html:69
+#, python-brace-format
+msgid "Zoom out to {id} ({count} captures)"
+msgstr "Oddálit na {id} (počet kopií: {count})"
 
 #: ci/files/templates/query.html:65
 msgid "by"
@@ -807,7 +824,7 @@ msgstr "pro"
 msgid "for matching"
 msgstr "pro shodu"
 
-#: pywb/templates/vue_loc.html:64
+#: pywb/templates/vue_loc.html:66
 #, python-brace-format
 msgid "from {hour1} to {hour2}"
 msgstr "od {hour1} do {hour2}"
@@ -820,7 +837,7 @@ msgstr "hh:mm:ss"
 msgid "host"
 msgstr "hostitel"
 
-#: pywb/templates/vue_loc.html:65
+#: pywb/templates/vue_loc.html:67
 msgid "no captures"
 msgstr "žádné kopie"
 
@@ -866,7 +883,7 @@ msgstr "{capture_text} ({month})"
 msgid "{capture_text} on {date}"
 msgstr "{capture_text} ({date})"
 
-#: pywb/templates/vue_loc.html:55
+#: pywb/templates/vue_loc.html:55 pywb/templates/vue_loc.html:64
 #, python-brace-format
 msgid "{count} capture"
 msgstr "{count} kopie"
