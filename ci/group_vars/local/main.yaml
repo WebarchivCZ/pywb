@@ -7,3 +7,4 @@ sudo: false
 # Directory where pywb is installed
 pywb_dir: "{{ lookup('env', 'PWD') }}/../local-pywb"
 pywb_collection: "{{ lookup('env', 'PWD') }}/../local-collection"
+pywb_tag: 2.11.1

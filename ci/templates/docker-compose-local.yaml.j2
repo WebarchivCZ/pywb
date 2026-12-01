@@ -1,0 +1,13 @@
+services:
+  pywb:
+    image: webrecorder/pywb:{{ pywb_tag }}
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - ./config.yaml:/webarchive/config.yaml:ro
+      - ./ui/templates:/webarchive/templates:ro
+      - ./ui/translations:/webarchive/i18n/translations:ro
+      - ./ui/static:/webarchive/static:ro
+{% for mapping in volume_to_collection_mapping %}
+      - {{ mapping | to_json }}
+{% endfor %}

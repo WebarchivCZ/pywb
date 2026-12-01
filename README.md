@@ -9,11 +9,17 @@ Nový věk zpřístupnění českého webového archivu.
 
 ## Lokální vývoj
 
-- `./local-pywb.sh` vytvoří ve složce `./local-pywb` sadu skriptů pro práci s pywb
-- `./local-collection` - očekává sklizeň Topics-2023-07-T-APVVM
-- `./local-pywb/run-local.sh` - spustí pywb v Docker kontejneru
-  - [http://localhost:443/](http://localhost:443/) -> Pywb
-  - [http://localhost:80/](http://localhost:80/) -> Traefik Dashboard
+Pro lokální nasazení potřebujete Ansible, Python 3 s modulem `venv`, Docker
+a příkaz `docker-compose`.
+
+1. Do `./local-collection/index/` uložte indexy sklizně a do
+   `./local-collection/Topics-2023-07-T-APVVM/` její archivní soubory.
+   Cesty k datům můžete upravit v `ci/group_vars/local/collection.yaml`.
+2. Z kořene repozitáře spusťte `./local-pywb.sh`. Ansible vytvoří konfiguraci
+   `./local-pywb/docker-compose-local.yaml` a obslužné skripty.
+3. Spusťte `./local-pywb/run.sh` a otevřete
+   [http://127.0.0.1:8080/](http://127.0.0.1:8080/).
+4. Pro zastavení použijte `./local-pywb/stop.sh`.
 
 ## Překlady rozhraní
 
