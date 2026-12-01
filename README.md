@@ -10,7 +10,7 @@ Nový věk zpřístupnění českého webového archivu.
 ## Lokální vývoj
 
 Pro lokální nasazení potřebujete Ansible, Python 3 s modulem `venv`, Docker
-a příkaz `docker-compose`.
+a příkaz `docker compose`.
 
 1. Do `./local-collection/index/` uložte indexy sklizně a do
    `./local-collection/Topics-2023-07-T-APVVM/` její archivní soubory.
