@@ -3,6 +3,7 @@
   hosts: all
   tasks:
     - name: Ensure service users
+      when: env != 'local'
       become: "{{ sudo | default(true) }}"
       block:
         - name: User for running traefik service with sudo capability
@@ -23,7 +24,7 @@
             append: true
 
     - name: Deploy Traefik as Reverse Proxy
-      when: pywb_deployment == 'docker'
+      when: pywb_deployment == 'docker' and env != 'local'
       become: "{{ sudo | default(true) }}"
       become_user: traefik
       block:
@@ -50,15 +51,43 @@
       become: "{{ sudo | default(true) }}"
       become_user: "{{ owner | default(omit) }}"
       block:
-        - name: "Deploy Docker Compose"
-          template:
-            src: "{{ item.src }}"
-            dest: "{{ pywb_dir }}/{{ item.dest }}"
-          loop:
-            - src: docker-compose.yaml.j2
-              dest: docker-compose.yaml
-            - src: config.yaml
-              dest: config.yaml
+        - name: Build translation catalogs on the Ansible controller
+          delegate_to: localhost
+          become: false
+          run_once: true
+          block:
+            - name: Install catalog build dependencies
+              ansible.builtin.pip:
+                requirements: "{{ playbook_dir }}/../i18n/requirements.txt"
+                virtualenv: "{{ playbook_dir }}/../.venv-i18n"
+                virtualenv_command: python3 -m venv
+            - name: Compile the checked-in translations
+              ansible.builtin.command:
+                argv:
+                  - "{{ playbook_dir }}/../.venv-i18n/bin/python"
+                  - "{{ playbook_dir }}/../i18n/catalog.py"
+                  - compile
+              changed_when: false
+        - name: Create locale directories for pywb
+          ansible.builtin.file:
+            path: "{{ pywb_dir }}/ui/translations/{{ item }}/LC_MESSAGES"
+            state: directory
+            mode: "0755"
+          loop: [cs, en]
+        - name: Install compiled translation catalogs
+          ansible.builtin.copy:
+            src: "{{ playbook_dir }}/../i18n/translations/{{ item }}/LC_MESSAGES/messages.mo"
+            dest: "{{ pywb_dir }}/ui/translations/{{ item }}/LC_MESSAGES/messages.mo"
+            mode: "0644"
+          loop: [cs, en]
+        - name: Deploy Docker Compose
+          ansible.builtin.template:
+            src: "{{ 'docker-compose-local.yaml.j2' if env == 'local' else 'docker-compose.yaml.j2' }}"
+            dest: "{{ pywb_dir }}/{{ 'docker-compose-local.yaml' if env == 'local' else 'docker-compose.yaml' }}"
+        - name: Deploy pywb configuration
+          ansible.builtin.template:
+            src: config.yaml
+            dest: "{{ pywb_dir }}/config.yaml"
         - name: "Deployment scripts"
           template:
             src: "{{ item.src }}"

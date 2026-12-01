@@ -1,21 +1,21 @@
 {% extends "base.html" %}
 
 {% block title %}
-Webarchiv - {{ coll }}
+pywb - {{ coll }}
 {% endblock %}
 
 {% block head %}
 {{ super() }}
 <script>
   var filterMods = {
-    '=': "Obsahuje",
-    '==': "Přesně se schoduje",
-    '=~': "Odpovídá regulérnímu výrazu (regex)",
-    '=!': "Neobsahuje",
-    '=!=': "Neschoduje se",
-    '=!~': "Nezačíná"
+    '=': {{ _('Contains') | tojson }},
+    '==': {{ _('Matches Exactly') | tojson }},
+    '=~': {{ _('Matches Regex') | tojson }},
+    '=!': {{ _('Does Not Contain') | tojson }},
+    '=!=': {{ _('Is Not') | tojson }},
+    '=!~': {{ _('Does Not Begin With') | tojson }}
   };
-  var noFilter = "Žádný filtr nezadán";
+  var noFilter = {{ _('No filter specified') | tojson }};
 
   // TODO: cleanup
   window.wb_prefix = "{{ wb_prefix }}";
@@ -28,15 +28,13 @@ Webarchiv - {{ coll }}
     <form class="needs-validation" id="search-form" novalidate>
         <div class="form-row">
             <div class="col-12">
-                <label for="search-url" class="lead" aria-label="Vyhledávání">
+                <label for="search-url" class="lead" aria-label="{{ _('Search') }}">
                     {% set coll_title = metadata.title if metadata and metadata.title else coll %}
-                    {% autoescape false %}
                     {% if coll_title == "wayback" %}
-                    Zadejte URL adresu kterou chcete vyhledat ve Webarchivu
+                    {{ _('Enter a URL to search Webarchiv') }}
                     {% else %}
-                    Vyhledat v kolekci: {{ coll_title }}
+                    {% trans %}Search collection: {{ coll_title }}{% endtrans %}
                     {% endif %}
-                    {% endautoescape %}
                 </label>
                 <a tabindex="0" class="btn btn-sm float-right btn-light" role="button" data-toggle="modal" data-target="#searchInstructions">{{ _('Help') }}</a>
             </div>
@@ -44,10 +42,10 @@ Webarchiv - {{ coll }}
         <div class="form-row">
             <div class="col-12">
                 <input aria-label="{{ _('URL') }}" aria-required="true" class="form-control form-control-lg" id="search-url"
-                       name="search" placeholder="Zadejte URL kterou chcete vyhledat"
-                       title="Zadejte URL kterou chcete vyhledat" type="search" required autofocus />
+                       name="search" placeholder="{{ _('Enter a URL to search for') }}"
+                       title="{{ _('Enter a URL to search for') }}" type="search" required autofocus />
                 <div class="invalid-feedback">
-                    Prosím zadejte URL adresu
+                    {{ _('Please enter a URL') }}
                 </div>
             </div>
         </div>
@@ -55,107 +53,107 @@ Webarchiv - {{ coll }}
             <div class="col-5">
                 <div class="custom-control custom-checkbox custom-control">
                     <input type="checkbox" class="custom-control-input" id="open-results-new-window">
-                    <label class="custom-control-label" for="open-results-new-window">Otevřít výsledek v novém okně</label>
+                    <label class="custom-control-label" for="open-results-new-window">{{ _('Open results in a new window') }}</label>
                 </div>
             </div>
             <div class="col-7">
-                <button type="submit" id="search-button" class="btn btn-primary float-right" role="button" aria-label="Hledat">
-                    Hledat
+                <button type="submit" id="search-button" class="btn btn-primary float-right" role="button" aria-label="{{ _('Search') }}">
+                    {{ _('Search') }}
                 </button>
                 <button class="btn btn-outline-secondary float-right mr-3" type="button" role="button"
                         data-toggle="collapse" data-target="#advancedOptions" id="advanced-options"
-                        aria-expanded="false" aria-controls="advancedOptions" aria-label="Nastavení vyhledávání">
-                    Nastavení vyhledávání
+                        aria-expanded="false" aria-controls="advancedOptions" aria-label="{{ _('Search options') }}">
+                    {{ _('Search options') }}
                 </button>
-                <button id="reset-search-form" class="btn btn-outline-danger float-right mr-3" type="button" role="button" aria-label="Reset nastavení">
+                <button id="reset-search-form" class="btn btn-outline-danger float-right mr-3" type="button" role="button" aria-label="{{ _('Reset') }}">
                     {{ _('Reset') }}
                 </button>
             </div>
         </div>
         <div class="collapse mt-3" id="advancedOptions">
             <div class="form-group form-row">
-                <label for="match-type-select" class="col-sm-2 col-form-label" aria-label="Druh vyhledávání">
-                    Druh vyhledávání:
+                <label for="match-type-select" class="col-sm-2 col-form-label" aria-label="{{ _('Match type') }}">
+                    {{ _('Match type:') }}
                 </label>
                 <select id="match-type-select" class="form-control form-control col-sm-6">
-                    <option value="">Výchozí</option>
-                    <option value="prefix">Předpona</option>
-                    <option value="host">Host</option>
-                    <option value="domain">Doména</option>
+                    <option value="">{{ _('Default') }}</option>
+                    <option value="prefix">{{ _('Prefix') }}</option>
+                    <option value="host">{{ _('Host') }}</option>
+                    <option value="domain">{{ _('Domain') }}</option>
                 </select>
             </div>
             <p style="cursor: help;">
                <span data-toggle="tooltip" data-placement="right"
-                     title="Omezí výsledky pouze na ty které byly sklizeny v daném časovém rozsahu">
-                   Zobrazit pouze kopie
+                     title="{{ _('Limit results to captures within the selected date range') }}">
+                   {{ _('Show only captures') }}
                 </span>
             </p>
             <div class="form-row">
                 <div class="col-6">
-                    <label class="sr-only" for="dt-from" aria-label="Časový rozsah Od">Od:</label>
+                    <label class="sr-only" for="dt-from" aria-label="{{ _('Start date') }}">{{ _('From:') }}</label>
                     <div class="input-group">
                         <div class="input-group-prepend">
-                            <div class="input-group-text">Od:</div>
+                            <div class="input-group-text">{{ _('From:') }}</div>
                         </div>
-                        <input id="dt-from" type="date" placeholder="rrrr-mm-dd" name="date-range-from" class="form-control">
-                        <input id="ts-from" type="time" placeholder="hh:mm:ss" name="date-range-from-ts" class="form-control">
+                        <input id="dt-from" type="date" placeholder="{{ _('yyyy-mm-dd') }}" name="date-range-from" class="form-control">
+                        <input id="ts-from" type="time" placeholder="{{ _('hh:mm:ss') }}" name="date-range-from-ts" class="form-control">
                     </div>
                 </div>
                 <div class="col-6">
-                    <label class="sr-only" for="dt-to" aria-label="Časový rozsah Do">Do:</label>
+                    <label class="sr-only" for="dt-to" aria-label="{{ _('End date') }}">{{ _('To:') }}</label>
                     <div class="input-group">
                         <div class="input-group-prepend">
-                            <div class="input-group-text">Do:</div>
+                            <div class="input-group-text">{{ _('To:') }}</div>
                         </div>
-                        <input id="dt-to" type="date" placeholder="rrrr-mm-dd" name="date-range-to" class="form-control">
-                        <input id="ts-to" type="time" placeholder="hh:mm:ss" name="date-range-to-ts" class="form-control">
+                        <input id="dt-to" type="date" placeholder="{{ _('yyyy-mm-dd') }}" name="date-range-to" class="form-control">
+                        <input id="ts-to" type="time" placeholder="{{ _('hh:mm:ss') }}" name="date-range-to-ts" class="form-control">
                     </div>
                 </div>
             </div>
             <div class="form-group mt-3">
                 <div class="form-row">
                     <div class="col-12">
-                        <p>Filtrování</p>
+                        <p>{{ _('Filtering') }}</p>
                     </div>
                 </div>
                 <div class="form-row">
                     <div class="col-6">
                         <div class="row pb-1">
-                            <label for="filter-by" class="col-form-label col-3">Filtrovat pomocí:</label>
+                            <label for="filter-by" class="col-form-label col-3">{{ _('Filter by:') }}</label>
                             <select id="filter-by" class="form-control col-7">
-                                <option value="mime">Mime Type</option>
-                                <option value="status">HTTP Status</option>
-                                <option value="url">URL Adresa</option>
+                                <option value="mime">{{ _('MIME type') }}</option>
+                                <option value="status">{{ _('HTTP Status') }}</option>
+                                <option value="url">{{ _('URL') }}</option>
                             </select>
                         </div>
                         <div class="row pb-1">
-                            <label for="filter-modifier" class="col-form-label col-3">Jak:</label>
+                            <label for="filter-modifier" class="col-form-label col-3">{{ _('Operator:') }}</label>
                             <select id="filter-modifier" class="form-control col-7">
-                                <option value="=">Obsahuje</option>
-                                <option value="==">Přesně se schoduje</option>
-                                <option value="=~">Odpovídá regulérnímu výrazu (regex)</option>
-                                <option value="=!">Neobsahuje</option>
-                                <option value="=!=">Neschoduje se</option>
-                                <option value="=!~">Nezačíná</option>
+                                <option value="=">{{ _('Contains') }}</option>
+                                <option value="==">{{ _('Matches Exactly') }}</option>
+                                <option value="=~">{{ _('Matches Regex') }}</option>
+                                <option value="=!">{{ _('Does Not Contain') }}</option>
+                                <option value="=!=">{{ _('Is Not') }}</option>
+                                <option value="=!~">{{ _('Does Not Begin With') }}</option>
                             </select>
                         </div>
                         <div class="row pb-1">
-                            <label for="filter-expression" class="col-form-label col-3">Výraz:</label>
+                            <label for="filter-expression" class="col-form-label col-3">{{ _('Expression:') }}</label>
                             <input type="text" id="filter-expression" class="form-control col-7"
-                                   placeholder="Zadejte výraz kterým si přejete filtrovat"
+                                   placeholder="{{ _('Enter a filter expression') }}"
                             >
                         </div>
                             <button id="add-filter" class="btn btn-outline-secondary mt-2" type="button">
-                                Přidat filter
+                                {{ _('Add filter') }}
                             </button>
 
                     </div>
                     <div class="col-6">
                         <ul id="filter-list" class="filter-list">
-                            <li id="filtering-nothing">Žádný filtr nezadán</li>
+                            <li id="filtering-nothing">{{ _('No filter specified') }}</li>
                         </ul>
                         <button id="clear-filters" class="btn btn-outline-danger float-right mr-2" type="button">
-                            Odebrat filtry
+                            {{ _('Clear filters') }}
                         </button>
                     </div>
                 </div>
@@ -196,8 +194,8 @@ Webarchiv - {{ coll }}
 {% endif %}
 <div class="container mt-5">
     <div class="row">
-        <h4 class="">Vítejte v nové zobrazovací aplikaci Pywayback</h4>
-        <p class="wa-text">V tuto chvíli stále pracujeme na kompletním zprovoznění, omluvte proto nedostupnost některých dat.</p>
+        <h4 class="">{{ _('Welcome to the new Pywayback viewer') }}</h4>
+        <p class="wa-text">{{ _('We are still setting up the viewer. Some data may be temporarily unavailable.') }}</p>
     </div>
 </div>
 {% include "instructions.html" %}

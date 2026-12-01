@@ -3,7 +3,7 @@
 {% block body %}
 <div class="container">
     <div class="row">
-        <h4>Hlavní kolekce:</h4>
+        <h4>{{ _('Main collections:') }}</h4>
     </div>
     <div class="row">
         <div class="list-group m-2">
@@ -17,7 +17,7 @@
             </div>
     </div>
     <div class="row">
-        <h4>Ostatní kolekce:</h4>
+        <h4>{{ _('Other collections:') }}</h4>
     </div>
     <div class="row d-flex flex-wrap">
         {% for year in range(5, 27) | reverse %}

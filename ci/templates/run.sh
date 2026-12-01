@@ -8,13 +8,13 @@ set -o pipefail # catch non-zero exit code in pipes
 
 
 {% if env == "local" %}
-docker-compose -f {{ pywb_dir }}/docker-compose-{{ env }}.yaml -p pywb-{{ env }} down
-docker-compose -f {{ pywb_dir }}/docker-compose-{{ env }}.yaml -p pywb-{{ env }} pull
-docker-compose -f {{ pywb_dir }}/docker-compose-{{ env }}.yaml -p pywb-{{ env }} up -d --remove-orphans
+docker compose -f {{ pywb_dir }}/docker-compose-{{ env }}.yaml -p pywb-{{ env }} down
+docker compose -f {{ pywb_dir }}/docker-compose-{{ env }}.yaml -p pywb-{{ env }} pull
+docker compose -f {{ pywb_dir }}/docker-compose-{{ env }}.yaml -p pywb-{{ env }} up -d --remove-orphans
 {% else %}
-sudo docker-compose -f {{ pywb_dir }}/docker-compose.yaml -p pywb-{{ env }} down
-sudo docker-compose -f {{ pywb_dir }}/docker-compose.yaml -p pywb-{{ env }} pull
-sudo docker-compose -f {{ pywb_dir }}/docker-compose.yaml -p pywb-{{ env }} up -d --remove-orphans
+sudo docker compose -f {{ pywb_dir }}/docker-compose.yaml -p pywb-{{ env }} down
+sudo docker compose -f {{ pywb_dir }}/docker-compose.yaml -p pywb-{{ env }} pull
+sudo docker compose -f {{ pywb_dir }}/docker-compose.yaml -p pywb-{{ env }} up -d --remove-orphans
 {% endif %}
 
 

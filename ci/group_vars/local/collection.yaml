@@ -16,8 +16,6 @@ volume_to_collection_mapping:
   # - type: bind
   #   source: "/index"
   #   target: "/webarchive/collections/"
-  # Overwrite pywb configuration inside docker container
-  - "{{ pywb_dir }}/config.yaml:/webarchive/config.yaml"
   # Add single archive to image
   # - "/mnt/archive/23/manuals/crawls/collections/:/webarchive/collections/"
   # Archives
