@@ -25,7 +25,23 @@ services:
         source: /mnt/handsbery
         target: /mnt/handsbery
         read_only: true
+      # Custom templates
+      - type: bind
+        source: "{{ pywb_dir }}/ui/templates"
+        target: /webarchive/templates
+        read_only: true
+      # Compiled gettext catalogs used by pywb
+      - type: bind
+        source: "{{ pywb_dir }}/ui/translations"
+        target: /webarchive/i18n/translations
+        read_only: true
+      # Custom static files
+      - type: bind
+        source: "{{ pywb_dir }}/ui/static"
+        target: /webarchive/static
+        read_only: true
     labels:
+      - "traefik.enable=true"
       - {{ pywb_traefik_configuration }}
     networks:
       - traefik

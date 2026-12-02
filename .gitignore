@@ -5,3 +5,5 @@ ci/venv
 local-pywb/
 # Provide a local collection to pywb
 local-collection/
+/.venv-i18n/
+/i18n/translations/*/LC_MESSAGES/*.mo

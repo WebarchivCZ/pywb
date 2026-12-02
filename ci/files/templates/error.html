@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Pywb Error') }}{% endblock %}
+{% block header %}{% endblock %}
+{% block body %}
+{% if err_status == 451 %}
+<div class="container wa-blue-background wa-pad-10">
+{% else %}
+<div class="container text-danger error">
+{% endif %}
+    <div class="row justify-content-center">
+    {% if err_status == 451 %}
+        <h2 class="wa-big wa-white">{{ _('We cannot display this page') }}</h2>
+    {% else %}
+        <h2 class="display-4">{{ _('Something went wrong with pywb') }}</h2>
+    {% endif %}
+    </div>
+    <div class="row">
+        <div class="col-12 text-center">
+        {% if err_status == 451 %}
+            <p class="wa-text wa-white">
+                {{ _('Copyright law prevents us from making this page available online.') }}
+                {{ _('Archived versions of this page are available only at the Reference Centre of the National Library of the Czech Republic.') }}
+                {{ _('For more information about access, see our frequently asked questions.') }}
+            </p>
+
+        {% elif err_status == 404 and err_details == 'coll_not_found' %}
+            <p>{% trans %}404 - Collection not found: <b>{{ err_msg }}</b>{% endtrans %}</p>
+
+            <p><a href="/{{ env.pywb_lang | default('') }}">{{ _('View available collections') }}</a></p>
+
+        {% elif err_status == 404 and err_details == 'static_file_not_found' %}
+            <p>{% trans %}404 - File not found: <b>{{ err_msg }}</b>{% endtrans %}</p>
+
+        {% else %}
+
+            <p class="lead">{{ err_msg }}</p>
+
+            {% if err_details %}
+                <p class="lead">{% trans %}Error Details:{% endtrans %}</p>
+                <pre>{{ err_details }}</pre>
+            {% endif %}
+        {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block footer %}{% endblock %}
