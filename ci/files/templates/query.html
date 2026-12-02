@@ -25,7 +25,9 @@
 {% endblock %}
 
 {% block header %}
-    {# We don't want any header in calendar view #}
+    {% if "filter=" in env['QUERY_STRING'] or "matchType=" in env['QUERY_STRING'] %}
+        {% include 'language_switch.html' %}
+    {% endif %}
 {% endblock %}
 
 {% block body %}
@@ -110,7 +112,7 @@
       disablePrinting: "{{ ui.disable_printing }}",
       allLocales: allLocales
     },
-    "{{ env.pywb_lang | default('en') }}",
+    "{{ env.pywb_lang or default_locale }}",
     i18nStrings);
 </script>
 

@@ -4,6 +4,14 @@
   font-size: 3.5rem;
   color: blue;
 }
+.wa-language-switch a {
+  color: #343a40;
+  padding: 0.25rem;
+}
+.wa-language-switch a[aria-current] {
+  font-weight: bold;
+  text-decoration: underline;
+}
 .wa-logo:hover {
   text-decoration: none;
   color: blue;

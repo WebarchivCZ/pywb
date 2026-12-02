@@ -1,0 +1,11 @@
+{% if 'cs' in locales and 'en' in locales %}
+<nav class="wa-language-switch text-center mt-2 font-italic" aria-label="{{ _('Select language') }}">
+    {% set current = env.pywb_lang or default_locale %}
+    {% for locale, label, name in [('cs', 'CZ', 'Čeština'), ('en', 'EN', 'English')] %}
+        {% set target = switch_locale(locale) %}
+        <a href="{{ target }}{% if env.QUERY_STRING and '?' not in target %}?{{ env.QUERY_STRING }}{% endif %}"
+           lang="{{ locale }}" hreflang="{{ locale }}" aria-label="{{ name }}"
+           {% if locale == current %}aria-current="true"{% endif %}>{{ label }}</a>
+    {% endfor %}
+</nav>
+{% endif %}

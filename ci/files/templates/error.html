@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block title %}{{ _('Pywb Error') }}{% endblock %}
-{% block header %}{% endblock %}
+{% block header %}{% include 'language_switch.html' %}{% endblock %}
 {% block body %}
 {% if err_status == 451 %}
 <div class="container wa-blue-background wa-pad-10">
