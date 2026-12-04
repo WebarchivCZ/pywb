@@ -125,6 +125,11 @@
               dest: "{{ pywb_dir }}/urls-to-aclj.py"
             - src: cdxj-manager.sh
               dest: "{{ pywb_dir }}/cdxj-manager.sh"
+        - name: Deploy curator access rules
+          ansible.builtin.copy:
+            src: curators.aclj
+            dest: "{{ pywb_dir }}/curators.aclj"
+            mode: "0644"
         - name: "Custom HTML Templates"
           copy:
             src: templates/
