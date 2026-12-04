@@ -22,7 +22,7 @@ ui:
 # acl_paths: acl
 # static_path: static
 
-# default_access: allow
+default_access: exclude
 
 # This does notseem to work
 # templates_dir: /mnt/ui/templates
