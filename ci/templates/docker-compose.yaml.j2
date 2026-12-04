@@ -10,6 +10,11 @@ services:
       - type: bind
         source: /mnt/index/collections
         target: /webarchive/collections
+      # Preserve the absolute target of collection ACL symlinks.
+      - type: bind
+        source: /mnt/index/master-acl
+        target: /mnt/index/master-acl
+        read_only: true
       # Standard Archive Storage
       - type: bind
         source: /mnt/archive
