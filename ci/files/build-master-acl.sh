@@ -6,14 +6,21 @@ if (( $# != 0 )); then
     exit 2
 fi
 
+WHITELIST_URL='https://webarchiv.cz/seeder/source/dump'
+ACL_DIR='/mnt/index/master-acl'
+
 script_dir=$(cd -- "$(dirname -- "$0")" && pwd)
 output="$script_dir/master-whitelist.aclj"
 if [[ -f "$output" ]]; then
     mv -fT -- "$output" "$output.backup"
 fi
 
-curl --fail --silent --show-error --location 'https://webarchiv.cz/seeder/source/dump' |
+# Fetch, transform and sort in reverse order
+curl --fail --silent --show-error --location "$WHITELIST_URL" |
     "$script_dir/.venv-acl/bin/python" "$script_dir/urls-to-aclj.py" |
     LC_ALL=C.UTF-8 sort -r > "$output"
 
 chmod 0644 "$output"
+
+# Copy the file to expected path
+cp "$output" "$ACL_DIR"
