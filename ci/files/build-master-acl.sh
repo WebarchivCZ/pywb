@@ -7,6 +7,7 @@ if (( $# != 0 )); then
 fi
 
 WHITELIST_URL='https://webarchiv.cz/seeder/source/dump'
+TLD_URL='https://data.iana.org/TLD/tlds-alpha-by-domain.txt'
 ACL_DIR='/mnt/index/master-acl'
 
 script_dir=$(cd -- "$(dirname -- "$0")" && pwd)
@@ -20,11 +21,10 @@ curl --fail --silent --show-error --location "$WHITELIST_URL" |
     "$script_dir/.venv-acl/bin/python" "$script_dir/urls-to-aclj.py" |
     LC_ALL=C.UTF-8 sort -r > "$output"
 
-chmod 0644 "$output"
-
-# Copy the whitelist file to expected path
-cp "$output" "$ACL_DIR"
-
-# Copy the curator rules to expected path
+# Fetch list of TLDs and use it to generate aclj file for curator access
 curators_acl="$script_dir/curators.aclj"
-cp "$curators_acl" "$ACL_DIR"
+curl --fail --silent --show-error --location "$TLD_URL" |
+    "$script_dir/.venv-acl/bin/python" "$script_dir/tlds-to-curators-aclj.py" > "$curators_acl"
+
+chmod 0644 "$output" "$curators_acl"
+cp "$output" "$curators_acl" "$ACL_DIR/"
