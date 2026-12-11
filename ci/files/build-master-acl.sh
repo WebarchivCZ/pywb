@@ -27,4 +27,4 @@ curl --fail --silent --show-error --location "$TLD_URL" |
     "$script_dir/.venv-acl/bin/python" "$script_dir/tlds-to-curators-aclj.py" > "$curators_acl"
 
 chmod 0644 "$output" "$curators_acl"
-cp "$output" "$curators_acl" "$ACL_DIR/"
+LC_ALL=C.UTF-8 sort -r "$output" "$curators_acl" > "$ACL_DIR/master-whitelist.aclj"
